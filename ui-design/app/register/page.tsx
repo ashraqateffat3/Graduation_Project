@@ -5,6 +5,9 @@ import { useState } from "react";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { AuthDivider } from "@/components/auth/auth-divider";
+import { GoogleButton } from "@/components/auth/google-button";
+import { signIn } from "next-auth/react";
 import {
   Card,
   CardContent,
@@ -41,6 +44,10 @@ export default function RegisterPage() {
     // and go straight to the dashboard
     router.push("/dashboard");
   }
+  function handleGoogle() {
+    // Redirect to Google, then come back to the dashboard
+    signIn("google", { callbackUrl: "/dashboard" });
+  }
 
   return (
     <main className="flex min-h-screen items-center justify-center p-6">
@@ -53,7 +60,9 @@ export default function RegisterPage() {
           <CardDescription>Join Ain Al-Makan</CardDescription>
         </CardHeader>
 
-        <CardContent>
+        <CardContent className="flex flex-col gap-5">
+          <GoogleButton onClick={handleGoogle} label="Sign up with Google" />
+          <AuthDivider />
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <div className="flex flex-col gap-2">
               <Label htmlFor="name">Full Name</Label>

@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Bell, Search } from "lucide-react";
-import { UserMenu } from "@/components/layout/user-menu";
+import { UserMenu, type UserInfo } from "@/components/layout/user-menu";
 
-export function Header() {
+export function Header({ user }: { user?: UserInfo })  {
   const router = useRouter();
   const [value, setValue] = useState("");
 
@@ -38,7 +38,7 @@ export function Header() {
           <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-danger shadow-[0_0_8px_#fb3b6b]" />
         </button>
 
-        <UserMenu />
+      <UserMenu user={user} />
       </div>
     </header>
   );
